@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+
+: "${T300_FFB_LIBRARY:?Start ReRBR with Start ReRBR (85% FFB).command}"
+export RERBR_T300_FFB=1
+export DYLD_INSERT_LIBRARIES="$T300_FFB_LIBRARY"
+exec "/Applications/ReRBR.app/Contents/MacOS/viewer" "$@"

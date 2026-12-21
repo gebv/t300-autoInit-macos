@@ -66,6 +66,19 @@ $ ./Status.command
 Press Return to close.
 ```
 
+## Force feedback in native ReRBR
+
+Tested with the Apple Silicon build of ReRBR `0.1.0-alpha.11` on macOS 26.5 and one T300RS in native USB mode (`044f:b66e`). The adapter runs alongside the installed ReRBR application with SIP enabled. It uses the macOS Command Line Tools to build a temporary library.
+
+1. Quit ReRBR and any other app controlling the wheel. Connect your T300 in PC/PS3 mode and let AutoInit switch it to its native USB mode.
+2. Open [`Start ReRBR (85% FFB).command`](ReRBR-FFB/Start%20ReRBR%20%2885%25%20FFB%29.command). It opens the regular ReRBR launcher, where you choose your car and stage.
+3. In **Controls → Force feedback**, enable force feedback and set **Device** to **first found**. The T300 may only appear as a force-feedback device after you start a stage.
+4. Adjust **Strength** in the launcher or on the in-game **Force feedback** pause page. Start low and increase it to taste. At 100% in ReRBR, the adapter still limits the output to 85% of the wheel's command range.
+
+The adapter relays the signed steering force calculated by ReRBR. It stops renewing an unchanged nonzero command after 250 ms, so steady forces can fade. Use **Wheel stops itself** instead of **Soft lock** if you want zero force on pause, since ReRBR can apply soft lock while paused.
+
+The adapter is only loaded for drives started from the script. Close ReRBR and use your usual launcher to return to stock behavior.
+
 ## Uninstall
 
 Open `Uninstall.command` and confirm. Open `Status.command` to confirm the agent is no longer loaded. Homebrew and libusb stay installed.
