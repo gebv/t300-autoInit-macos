@@ -1,6 +1,6 @@
 # T300 AutoInit for macOS
 
-T300 AutoInit switches a Thrustmaster T300 from its startup USB mode to its native USB mode.
+T300 AutoInit switches a Thrustmaster T300 from its startup USB mode to its native USB mode. The included ReRBR adapter adds force feedback for the T300RS when you launch the game with the FFB script.
 
 Tested on macOS 26.5 (Apple Silicon) with a T300RS (model `0x0204`). The wheel switched from `044f:b65d` to `044f:b66e` during setup and automatically after reconnecting. Steering centered correctly and moved smoothly in [Gamepad Tester](https://hardwaretester.com/gamepad) after setup.
 
@@ -68,11 +68,11 @@ Press Return to close.
 
 ## Force feedback in native ReRBR
 
-Tested with the Apple Silicon build of ReRBR `0.1.0-alpha.11` on macOS 26.5 and one T300RS in native USB mode (`044f:b66e`). The adapter runs alongside the installed ReRBR application with SIP enabled. It uses the macOS Command Line Tools to build a temporary library.
+Force feedback was verified in a live stage with the Apple Silicon build of ReRBR `0.1.0-alpha.11` on macOS 26.5 and one T300RS in native USB mode (`044f:b66e`). The startup script uses Apple's Command Line Tools to build a temporary library. It uses your installed ReRBR app with SIP enabled and requires neither a ReRBR rebuild nor CrossOver.
 
 1. Quit ReRBR and any other app controlling the wheel. Connect your T300 in PC/PS3 mode and let AutoInit switch it to its native USB mode.
 2. Open [`Start ReRBR (85% FFB).command`](ReRBR-FFB/Start%20ReRBR%20%2885%25%20FFB%29.command). It opens the regular ReRBR launcher, where you choose your car and stage.
-3. In **Controls → Force feedback**, enable force feedback and set **Device** to **first found**. The T300 may only appear as a force-feedback device after you start a stage.
+3. In **Controls → Force feedback**, enable force feedback and set **Device** to **first found**. The launcher may not list the T300 as an FFB device because the adapter loads in the driving window.
 4. Adjust **Strength** in the launcher or on the in-game **Force feedback** pause page. Start low and increase it to taste. At 100% in ReRBR, the adapter still limits the output to 85% of the wheel's command range.
 
 The adapter relays the signed steering force calculated by ReRBR. It stops renewing an unchanged nonzero command after 250 ms, so steady forces can fade. Use **Wheel stops itself** instead of **Soft lock** if you want zero force on pause, since ReRBR can apply soft lock while paused.
